@@ -836,9 +836,15 @@ The Fashion-MNIST dataset is provided separately under its respective dataset li
 
 **Arad Shafiee**
 
-B.Sc. Student in Mathematics and Applications  
-Minor in Computer Science  
-Amirkabir University of Technology
+Mathematics & Computer Science Student
+
+Interested in:
+
+* Artificial Intelligence
+* Machine Learning
+* Data Mining
+* Software Engineering
+* Algorithms
 
 GitHub: [@AradCharon](https://github.com/AradCharon)
 
