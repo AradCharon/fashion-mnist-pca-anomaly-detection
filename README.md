@@ -1,299 +1,505 @@
-# Fashion-MNIST Anomaly Detection with PCA
+# 👟 Fashion-MNIST PCA-Based Anomaly Detection
 
-A reconstruction-based, one-class anomaly detection study using Principal Component Analysis (PCA) on Fashion-MNIST. The model is fitted exclusively on **Sneaker** images and identifies observations from the remaining nine categories as anomalies based on their PCA reconstruction error.
+> A one-class anomaly detection project using Principal Component Analysis (PCA) to identify anomalous fashion images through reconstruction error.
 
-**Course project:** Mathematical Foundations of Machine Learning  
+**Course Project:** Mathematical Foundations of Machine Learning  
 **Program:** B.Sc. in Mathematics and Applications  
 **Institution:** Amirkabir University of Technology
 
 ---
 
-## Project Overview
+## 📌 Project Overview
 
-This project investigates whether a low-dimensional linear subspace learned from a single normal image category can be used to detect images from other categories without training a conventional multi-class classifier.
+This project implements a PCA-based anomaly detection system using the **Fashion-MNIST dataset**.
 
-The experiment defines **Sneaker (class 7)** as the normal category. PCA is fitted only on normal training images. At inference time, each image is projected onto the learned principal subspace and reconstructed. The mean squared reconstruction error is used as a continuous anomaly score: images with larger errors are considered less consistent with the learned normal structure.
+The main objective is to investigate whether Principal Component Analysis can learn the underlying structure of a normal image class and identify images from other classes as anomalies.
 
-The workflow covers the mathematical formulation of PCA, two numerical implementations, model selection, threshold calibration, quantitative evaluation, class-wise analysis, and comparison with a simple baseline.
+Unlike conventional multi-class classification, the model is trained exclusively on normal samples. It learns a low-dimensional representation of normal images and detects anomalies based on their reconstruction errors.
 
-### Experimental setup
+In this project:
+
+- **Normal Class:** Sneaker (Class 7)
+- **Anomaly Classes:** All remaining nine Fashion-MNIST classes
+- **Dimensionality Reduction:** Principal Component Analysis
+- **Anomaly Score:** PCA Reconstruction Error
+- **Detection Strategy:** Threshold-based anomaly detection
+
+The project combines mathematical foundations of PCA, covariance matrix eigendecomposition, Singular Value Decomposition (SVD), one-class learning, reconstruction-based anomaly detection, threshold calibration, and quantitative model evaluation.
+
+### Experimental Setup
 
 | Component | Configuration |
 |---|---|
 | Dataset | Fashion-MNIST |
-| Image representation | 28 × 28 grayscale; 784 flattened features |
-| Normal category | Sneaker (label 7) |
-| Anomaly categories | The other nine Fashion-MNIST classes |
-| Learning paradigm | One-class, reconstruction-based anomaly detection |
-| PCA implementations | Covariance eigendecomposition and SVD |
-| Anomaly score | Per-image mean squared reconstruction error |
-| Selected number of components | 100 |
+| Image Representation | 28 × 28 grayscale |
+| Flattened Features | 784 |
+| Normal Category | Sneaker (label 7) |
+| Anomaly Categories | The other nine classes |
+| Learning Paradigm | One-class anomaly detection |
+| PCA Implementations | Covariance Eigendecomposition and SVD |
+| Anomaly Score | Mean Squared Reconstruction Error |
+| Selected Components | 100 |
 | Threshold | 95th percentile of normal calibration errors |
-| Random seed | 42 |
+| Random Seed | 42 |
 
 ---
 
-## Project Visualizations
+## 🖼️ Project Visualizations
 
-The figures below are generated from the executed notebook and illustrate the dataset, PCA representation, model-selection process, and evaluation results.
+The following figures summarize the main stages and results of the project.
 
-### 1. Dataset inspection
+### 1. Dataset Inspection
 
-**Representative Fashion-MNIST samples**
+![Fashion-MNIST Samples](reports/figures/fashion_mnist_samples.png)
 
-![Representative Fashion-MNIST samples](reports/figures/fashion_mnist_samples.png)
+### 2. PCA Representation and Reconstruction
 
-### 2. PCA representation and reconstruction
+**Cumulative Explained Variance**
 
-**Cumulative explained variance**
+![Explained Variance](reports/figures/explained_variance.png)
 
-![Cumulative explained variance](reports/figures/explained_variance.png)
+**Original and PCA-Reconstructed Images**
 
-**Original and PCA-reconstructed images**
+![PCA Reconstruction](reports/figures/pca_reconstruction.png)
 
-![PCA reconstruction examples](reports/figures/pca_reconstruction.png)
+### 3. Model Selection and Anomaly Scoring
 
-### 3. Model selection and anomaly scoring
+**Validation Performance Across Candidate Component Counts**
 
-**Validation performance across candidate component counts**
+![Component Selection](reports/figures/component_selection.png)
 
-![Component selection](reports/figures/component_selection.png)
+**Reconstruction Error Distributions**
 
-**Reconstruction-error distributions**
+![Reconstruction Error Distribution](reports/figures/reconstruction_error_distribution.png)
 
-![Reconstruction error distributions](reports/figures/reconstruction_error_distribution.png)
+### 4. Model Evaluation
 
-### 4. Evaluation
+**Validation ROC Curve**
 
-**Validation ROC curve**
+![Validation ROC Curve](reports/figures/validation_roc_curve.png)
 
-![Validation ROC curve](reports/figures/validation_roc_curve.png)
+**Final Test Confusion Matrix**
 
-**Final test confusion matrix**
+![Test Confusion Matrix](reports/figures/test_confusion_matrix.png)
 
-![Final test confusion matrix](reports/figures/test_confusion_matrix.png)
+**Class-wise Anomaly Detection Rate**
 
-**Anomaly detection rate by Fashion-MNIST category**
+![Class-wise Detection Rate](reports/figures/classwise_detection_rate.png)
 
-![Class-wise anomaly detection rate](reports/figures/classwise_detection_rate.png)
+### 5. Comparative Analysis
 
-### 5. Comparative analysis
+**PCA versus Mean-Distance Baseline**
 
-**PCA versus the mean-distance baseline**
+![Baseline Comparison](reports/figures/baseline_comparison.png)
 
-![Baseline comparison](reports/figures/baseline_comparison.png)
+**Precision-Recall Tradeoff**
 
-**Precision–recall operating points across thresholds**
-
-![Precision-recall trade-off](reports/figures/precision_recall_tradeoff.png)
+![Precision-Recall Tradeoff](reports/figures/precision_recall_tradeoff.png)
 
 ---
 
-## Installation and Execution
+## 🎯 Project Objectives
 
-### Requirements
+The project was designed around the following objectives.
 
-- Python 3.10 or later
-- pip
-- JupyterLab or Jupyter Notebook
+### 1. Understand the Mathematical Foundations of PCA
 
-### 1. Clone the repository
+- Understand the role of dimensionality reduction.
+- Study covariance matrix eigendecomposition.
+- Understand eigenvalues and eigenvectors.
+- Investigate the relationship between PCA and SVD.
+- Analyze explained variance and reconstruction quality.
 
-```bash
-git clone https://github.com/AradCharon/fashion-mnist-pca-anomaly-detection.git
-cd fashion-mnist-pca-anomaly-detection
-```
+### 2. Implement One-Class Learning
 
-### 2. Create and activate a virtual environment
+- Select one Fashion-MNIST class as the normal class.
+- Fit the PCA model exclusively on normal samples.
+- Treat the remaining classes as anomalies.
+- Avoid using anomaly samples during PCA fitting.
 
-```bash
-python -m venv .venv
-```
+### 3. Detect Anomalies Using Reconstruction Error
 
-On Windows:
+- Project images into the PCA subspace.
+- Reconstruct images using selected principal components.
+- Calculate reconstruction errors.
+- Use reconstruction error as a continuous anomaly score.
 
-```bash
-.venv\\Scripts\\activate
-```
+### 4. Select Components and Calibrate the Threshold
 
-On macOS / Linux:
+- Evaluate different numbers of principal components.
+- Select the number of components using validation performance.
+- Estimate the anomaly detection threshold using normal calibration samples.
+- Control the false positive rate through percentile-based calibration.
 
-```bash
-source .venv/bin/activate
-```
+### 5. Evaluate and Compare the Model
 
-### 3. Install dependencies
+Evaluate the proposed method using:
 
-```bash
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
+- ROC-AUC
+- Average Precision
+- Precision
+- Recall
+- F1-score
+- Accuracy
+- Confusion Matrix
 
-For GPU-enabled PyTorch installations, install the build that matches your CUDA environment by following the official [PyTorch installation instructions](https://pytorch.org/get-started/locally/).
-
-### 4. Launch the notebook
-
-```bash
-jupyter lab
-```
-
-Open `FashionMNIST_PCA_Based_Anomaly_Detection.ipynb` and run the cells in order.
-
-The notebook downloads Fashion-MNIST automatically through `torchvision` and stores the dataset in the local `data/` directory. The dataset is intentionally excluded from version control; the generated project figures are included under `reports/figures/`.
-
-## Dataset and Experimental Protocol
-
-Fashion-MNIST consists of 70,000 grayscale images across ten balanced clothing categories. Each image has a spatial resolution of 28 × 28 pixels and is represented as a 784-dimensional vector after flattening and scaling pixel intensities to the range [0, 1].
-
-The official training split provides 6,000 Sneaker images. These normal observations are partitioned into a PCA fitting subset and an independent calibration subset. The official test split is stratified into validation and final-test partitions.
-
-| Partition | Total samples | Normal | Anomaly | Purpose |
-|---|---:|---:|---:|---|
-| PCA fitting | 4,800 | 4,800 | 0 | Estimate the normal PCA subspace |
-| Threshold calibration | 1,200 | 1,200 | 0 | Calibrate the decision threshold |
-| Validation | 5,000 | 500 | 4,500 | Select the number of components |
-| Final test | 5,000 | 500 | 4,500 | Final evaluation |
-
-The PCA model is never fitted on anomaly examples. The threshold is calibrated exclusively from normal observations. Validation data is used to select the component count, while the final test partition is held out from those selection steps.
-
-**Reproducibility:** Python, NumPy, and PyTorch random seeds are initialized to `42`; the data splits use `random_state=42`.
-
-> **Evaluation protocol note:** The official Fashion-MNIST test split is divided into validation and final-test subsets in this experiment. The final-test subset is independent of component selection and threshold calibration, but it is not the entire untouched official test set.
+Compare PCA reconstruction error against a simple mean-distance baseline.
 
 ---
 
-## Methodology
+## 📦 Dataset
+
+The project uses the **Fashion-MNIST dataset**, a benchmark dataset for image classification and machine learning research.
+
+### Dataset Information
+
+| Property | Description |
+|---|---|
+| Dataset | Fashion-MNIST |
+| Image Dimensions | 28 × 28 pixels |
+| Flattened Dimensions | 784 |
+| Number of Classes | 10 |
+| Normal Class | Sneaker |
+| Normal Label | 7 |
+| Anomaly Classes | Remaining 9 classes |
+| Normal Training Samples | 6,000 |
+| Official Test Samples | 10,000 |
+
+Each image is represented as a grayscale matrix with dimensions of 28 × 28 pixels.
+
+Before applying PCA, every image is flattened into a 784-dimensional feature vector:
+
+\[
+X \in \mathbb{R}^{n \times 784}
+\]
+
+where \(n\) represents the number of images.
+
+### Data Preparation
+
+The dataset is divided into separate subsets to ensure that model fitting, threshold calibration, model selection, and final evaluation are performed independently.
+
+#### Normal Training Data
+
+The official training dataset contains 6,000 Sneaker images selected as normal samples.
+
+These samples are divided into:
+
+| Subset | Samples | Purpose |
+|---|---:|---|
+| PCA Training | 4,800 | Fit PCA |
+| Normal Calibration | 1,200 | Calibrate anomaly threshold |
+| Total | 6,000 | Normal training data |
+
+#### Validation and Final Test Data
+
+The official test dataset contains 10,000 images. It is stratified into two subsets:
+
+| Subset | Total Samples | Normal | Anomaly |
+|---|---:|---:|---:|
+| Validation | 5,000 | 500 | 4,500 |
+| Final Test | 5,000 | 500 | 4,500 |
+
+The validation set is used for selecting the number of principal components.
+
+The final test set is reserved for evaluating the selected model.
+
+**Random State:**
+
+```python
+random_state = 42
+```
+
+The PCA model is never fitted on anomaly examples, and the threshold is calibrated exclusively using normal observations.
+
+> **Evaluation Protocol Note:** Both validation and final-test subsets are derived from the official Fashion-MNIST test split. The final-test subset is independent of component selection and threshold calibration, but it is not the entire untouched official test set.
+
+---
+
+## 🧠 Mathematical Foundations
 
 ### 1. Principal Component Analysis
 
-Let the normal fitting matrix be \(X \in \mathbb{R}^{n \times d}\), where \(n\) is the number of fitting observations and \(d=784\) is the number of pixel features.
+Principal Component Analysis is a dimensionality reduction technique that transforms high-dimensional data into a lower-dimensional representation while preserving as much variance as possible.
 
-The feature-wise mean is subtracted to obtain the centered matrix:
+Given a dataset:
+
+\[
+X \in \mathbb{R}^{n \times d}
+\]
+
+where:
+
+- \(n\) is the number of observations.
+- \(d\) is the number of features.
+
+The first step is centering the data:
 
 \[
 X_c = X - \mu
 \]
 
-PCA identifies orthogonal directions that explain the largest variance in the centered normal observations. In the covariance formulation, the sample covariance matrix is:
+where \(\mu\) is the feature-wise mean vector.
+
+The covariance matrix is then calculated:
 
 \[
-C = \frac{1}{n-1}X_c^\top X_c
+C = \frac{1}{n-1}X_c^T X_c
 \]
 
-Its eigenvectors are the principal directions, ordered by descending eigenvalue.
+PCA obtains the principal directions by solving the eigenvalue problem:
 
-For \(k\) selected components, let \(W_k\) contain the first \(k\) principal directions. An observation is projected into the reduced-dimensional representation and reconstructed as:
+\[
+Cv_i = \lambda_i v_i
+\]
+
+where:
+
+- \(\lambda_i\) represents the eigenvalue.
+- \(v_i\) represents the corresponding eigenvector.
+
+The eigenvectors are sorted according to descending eigenvalues. The eigenvectors associated with the largest eigenvalues define the principal subspace.
+
+### 2. Dimensionality Reduction
+
+For a selected number of components \(k\), the projection matrix is:
+
+\[
+W_k = [v_1,v_2,\ldots,v_k]
+\]
+
+The low-dimensional representation is:
 
 \[
 Z = X_c W_k
 \]
 
+where:
+
 \[
-\hat X = ZW_k^\top + \mu
+Z \in \mathbb{R}^{n \times k}
 \]
 
-### 2. Anomaly score
+This transformation reduces the original 784-dimensional representation to \(k\) dimensions.
 
-The anomaly score is the per-observation mean squared reconstruction error:
+### 3. Reconstruction
+
+The original data can be approximately reconstructed from the reduced representation:
 
 \[
-E(x_i)=\frac{1}{d}\sum_{j=1}^{d}
+\hat{X}_c = ZW_k^T
+\]
+
+The reconstructed observations in the original feature space are:
+
+\[
+\hat{X} = \hat{X}_c + \mu
+\]
+
+The reconstruction error measures how well the PCA subspace represents an observation.
+
+### 4. Reconstruction Error as an Anomaly Score
+
+For an observation \(x_i\), the reconstruction error is calculated as:
+
+\[
+E(x_i) =
+\frac{1}{d}
+\sum_{j=1}^{d}
 (x_{ij}-\hat{x}_{ij})^2
 \]
 
-A low error indicates that the observation is well represented by the subspace learned from normal Sneaker images. A high error indicates a greater deviation from that learned structure.
+A smaller reconstruction error indicates that the observation is well represented by the learned normal subspace.
 
-The threshold-based decision rule is:
+A larger reconstruction error suggests that the observation differs from the learned normal structure.
+
+Therefore, the anomaly score is defined as:
 
 \[
-\hat y(x)=
+S(x) = E(x)
+\]
+
+The final decision rule is:
+
+\[
+\hat{y}(x)=
 \begin{cases}
 0 & E(x)\leq \tau\\
 1 & E(x)>\tau
 \end{cases}
 \]
 
-where 0 denotes normal and 1 denotes anomaly.
+where \(\tau\) is the anomaly detection threshold.
 
-### 3. PCA implementations
+---
 
-Two formulations are implemented and compared:
+## ⚙️ PCA Implementations
 
-- **Covariance eigendecomposition:** computes the covariance matrix and obtains its eigenvalues and eigenvectors.
-- **Singular Value Decomposition (SVD):** decomposes the centered data matrix as \(X_c=U\Sigma V^\top\); the right singular vectors provide the principal directions.
+Two mathematical approaches are implemented to obtain the principal components.
 
-The eigenvalues of the covariance matrix are related to the singular values by:
+### 1. Covariance Matrix Eigendecomposition
+
+The covariance matrix is calculated from centered training data:
 
 \[
-\lambda_i=\frac{\sigma_i^2}{n-1}
+C = \frac{1}{n-1}X_c^T X_c
 \]
 
-The implementations agree numerically: the relative eigenvalue error for the top 50 components is \(2.771\times10^{-15}\), the mean absolute component alignment is 1.000, and the minimum alignment is 1.000.
+Then, its eigenvalues and eigenvectors are computed.
 
-### 4. Explained variance
+The eigenvectors corresponding to the largest eigenvalues are selected as principal components.
 
-The cumulative explained-variance analysis gives the following dimensionality requirements:
+This implementation demonstrates the direct mathematical definition of PCA.
 
-| Cumulative variance target | Components required |
+### 2. Singular Value Decomposition (SVD)
+
+SVD decomposes the centered data matrix as:
+
+\[
+X_c = U\Sigma V^T
+\]
+
+The right singular vectors in \(V\) represent the principal directions.
+
+The relationship between singular values and covariance eigenvalues is:
+
+\[
+\lambda_i = \frac{\sigma_i^2}{n-1}
+\]
+
+SVD provides an alternative computational approach to PCA without explicitly constructing the covariance matrix.
+
+### 3. Numerical Comparison
+
+The two implementations are compared through:
+
+- Eigenvalue comparison
+- Principal direction alignment
+- Numerical consistency
+
+#### Numerical Results
+
+| Metric | Result |
+|---|---:|
+| Relative Eigenvalue Error (Top 50) | \(2.771 \times 10^{-15}\) |
+| Mean Absolute Component Alignment | 1.000 |
+| Minimum Component Alignment | 1.000 |
+
+The results demonstrate strong numerical agreement between the covariance eigendecomposition and SVD implementations.
+
+---
+
+## 📊 Explained Variance Analysis
+
+Explained variance measures how much of the total variance in the original dataset is preserved by each principal component.
+
+The explained variance ratio of component \(i\) is:
+
+\[
+r_i =
+\frac{\lambda_i}
+{\sum_{j=1}^{d}\lambda_j}
+\]
+
+The cumulative explained variance is:
+
+\[
+R_k = \sum_{i=1}^{k}r_i
+\]
+
+### Explained Variance Results
+
+| Target Variance | Required Components |
 |---|---:|
 | 90% | 79 |
 | 95% | 139 |
 
-Explained variance describes how much of the variance in the normal fitting data is retained. It is informative for dimensionality reduction, but the component count for anomaly detection is selected separately using validation performance.
+These results illustrate the trade-off between dimensionality reduction and information preservation.
 
-### 5. Component selection
-
-The notebook evaluates the following candidate values:
-
-`[5, 10, 20, 30, 50, 75, 100, 150, 200, 300, 500]`
-
-The selected configuration is the candidate with the highest validation ROC-AUC.
-
-| Metric | Result |
-|---|---:|
-| Selected components | **100** |
-| Validation ROC-AUC | **0.9866** |
-| Validation Average Precision | **0.9985** |
-
-### 6. Threshold calibration
-
-The anomaly threshold is set to the 95th percentile of reconstruction errors on the 1,200 normal calibration observations:
-
-\[
-\tau=Q_{0.95}(E_{\mathrm{normal}})
-\]
-
-| Calibration quantity | Result |
-|---|---:|
-| Calibration observations | 1,200 |
-| Percentile | 95th |
-| Threshold | **0.00696773** |
-| Empirical calibration false-positive rate | **5.0%** |
-
-This calibration targets a 5% false-positive rate on the normal calibration sample. It does not guarantee the same false-positive rate on unseen data.
+Explained variance is informative for dimensionality reduction, but the final component count for anomaly detection is selected separately using validation performance.
 
 ---
 
-## Results
+## 🎯 Model Selection
 
-### Final test performance
+Different numbers of principal components were evaluated to identify a suitable dimensionality for anomaly detection.
 
-The selected model is evaluated on the independent 5,000-image final-test partition.
+### Candidate Components
+
+```python
+component_candidates = [
+    5, 10, 20, 30, 50, 75,
+    100, 150, 200, 300, 500
+]
+```
+
+Each candidate model was evaluated on the validation dataset.
+
+ROC-AUC was used as the main criterion for selecting the number of components.
+
+### Selected Configuration
+
+| Parameter | Value |
+|---|---:|
+| Selected Components | 100 |
+| Validation ROC-AUC | 0.9866 |
+| Validation Average Precision | 0.9985 |
+
+The selected PCA model uses 100 principal components.
+
+---
+
+## 🎚️ Threshold Calibration
+
+After fitting PCA, the anomaly detection threshold must be determined.
+
+Instead of selecting an arbitrary threshold, the project uses the reconstruction errors of normal calibration samples.
+
+The threshold is defined as the 95th percentile of normal calibration reconstruction errors:
+
+\[
+\tau = Q_{0.95}(E_{\text{normal}})
+\]
+
+### Calibration Results
+
+| Metric | Value |
+|---|---:|
+| Calibration Samples | 1,200 |
+| Calibration Percentile | 95% |
+| Reconstruction Error Threshold | 0.00696773 |
+| Empirical Calibration FPR | 5% |
+
+This approach establishes a threshold based exclusively on normal observations.
+
+The 5% empirical false-positive rate is measured on the calibration sample and does not guarantee the same rate on unseen data.
+
+---
+
+## 📈 Model Evaluation
+
+The selected model is evaluated on the independent final-test partition.
+
+### 1. Overall Performance
 
 | Metric | Result |
 |---|---:|
 | ROC-AUC | **0.9872** |
 | Average Precision | **0.9986** |
-| Anomaly precision | **0.9976** |
-| Anomaly recall | **0.9216** |
-| Anomaly F1-score | **0.9581** |
+| Anomaly Precision | **0.9976** |
+| Anomaly Recall | **0.9216** |
+| Anomaly F1-Score | **0.9581** |
 | Accuracy | **0.9274** |
 
-ROC-AUC and Average Precision evaluate the ranking quality of the continuous anomaly scores. Precision, recall, F1-score, and accuracy are calculated after applying the calibrated threshold.
+ROC-AUC and Average Precision evaluate the ranking quality of continuous anomaly scores.
 
-The high anomaly precision indicates that images flagged as anomalous are rarely normal Sneakers in this test partition. The lower anomaly recall shows that some anomalous images are still assigned scores below the threshold.
+Precision, recall, F1-score, and accuracy are calculated after applying the calibrated threshold.
 
-### Confusion matrix
+The high anomaly precision indicates that images flagged as anomalous are rarely normal Sneakers in this test partition.
+
+The lower anomaly recall shows that some anomalous images are still assigned scores below the threshold.
+
+### 2. Confusion Matrix
 
 With anomaly treated as the positive class, the final test confusion matrix is:
 
@@ -302,18 +508,20 @@ With anomaly treated as the positive class, the final test confusion matrix is:
 | Normal | 490 | 10 |
 | Anomaly | 353 | 4,147 |
 
-- **True negatives:** 490
-- **False positives:** 10
-- **False negatives:** 353
-- **True positives:** 4,147
+Therefore:
+
+- **True Negatives (TN):** 490
+- **False Positives (FP):** 10
+- **False Negatives (FN):** 353
+- **True Positives (TP):** 4,147
 
 The model correctly accepts 490 of the 500 normal images and detects 4,147 of the 4,500 anomalous images.
 
-### Class-wise detection
+### 3. Class-wise Detection Analysis
 
-Detection performance varies across anomaly categories. The observed detection rates are:
+Detection performance varies across anomaly categories.
 
-| Fashion-MNIST category | Detected as anomaly |
+| Fashion-MNIST Category | Detected as Anomaly |
 |---|---:|
 | Coat | 100.0% |
 | Pullover | 100.0% |
@@ -326,42 +534,74 @@ Detection performance varies across anomaly categories. The observed detection r
 | Sandal | 55.8% |
 | Sneaker (normal) | 2.0% |
 
-Sandal and Ankle boot are the most difficult anomaly categories in this experiment. Their visual structures are more similar to Sneakers than those of most other categories, resulting in greater overlap with the normal reconstruction-error distribution.
+Sandal and Ankle boot are the most difficult anomaly categories in this experiment.
 
-### Baseline comparison
+Their visual structures are more similar to Sneakers than those of most other categories, resulting in greater overlap with the normal reconstruction-error distribution.
 
-The PCA reconstruction score is compared with a simple baseline based on the root mean squared pixel distance from the normal-class mean image.
+### 4. Baseline Comparison
+
+To evaluate the usefulness of PCA reconstruction error, a simple mean-distance baseline is also implemented.
+
+The baseline is based on the root mean squared pixel distance from the normal-class mean image.
 
 | Method | Validation ROC-AUC | Test ROC-AUC |
 |---|---:|---:|
-| Mean-distance baseline | 0.9790 | 0.9833 |
-| PCA reconstruction (100 components) | **0.9866** | **0.9872** |
+| Mean-Distance Baseline | 0.9790 | 0.9833 |
+| PCA Reconstruction (100 Components) | **0.9866** | **0.9872** |
 
-The absolute test ROC-AUC improvement is approximately **0.0039**. This indicates a modest but measurable improvement in anomaly ranking over the mean-distance baseline on this split.
+The absolute test ROC-AUC improvement is approximately:
 
----
+\[
+0.9872 - 0.9833 = 0.0039
+\]
 
-## Implementation Workflow
-
-The Jupyter Notebook is organized as a reproducible sequence of experiments:
-
-1. **Environment setup:** import dependencies and initialize random seeds.
-2. **Dataset loading and inspection:** load Fashion-MNIST, inspect labels, and visualize representative samples.
-3. **Data partitioning:** separate normal fitting, normal calibration, validation, and final-test observations.
-4. **PCA implementation:** calculate principal directions using covariance eigendecomposition and SVD.
-5. **Numerical verification:** compare eigenvalues and principal directions from both implementations.
-6. **Explained-variance analysis:** calculate individual and cumulative explained variance.
-7. **Reconstruction and scoring:** project and reconstruct observations and calculate per-image reconstruction errors.
-8. **Baseline implementation:** calculate distance from the normal-class mean image.
-9. **Model selection:** compare candidate component counts using validation ROC-AUC and Average Precision.
-10. **Threshold calibration:** estimate the 95th-percentile threshold from normal calibration errors.
-11. **Final evaluation:** report ranking metrics, threshold-based metrics, and the confusion matrix.
-12. **Diagnostic analysis:** inspect class-wise detection rates and misclassified examples.
-13. **Comparative analysis:** compare PCA with the mean-distance baseline and examine the precision–recall operating points.
+Although the improvement is relatively small, PCA provides stronger anomaly ranking performance than the mean-distance baseline on this split.
 
 ---
 
-## Technologies
+## 🧩 One-Class Learning Approach
+
+A central aspect of this project is the use of one-class learning.
+
+Unlike conventional supervised classification, the PCA model does not learn a decision boundary between all ten Fashion-MNIST classes.
+
+Instead, it learns the structure of a single normal category.
+
+The training and detection process follows these steps:
+
+1. Select Sneaker images as normal samples.
+2. Fit PCA using only normal training observations.
+3. Reconstruct normal and anomalous images using the learned PCA subspace.
+4. Calculate reconstruction errors.
+5. Calibrate the threshold using normal calibration observations.
+6. Classify observations according to their reconstruction errors.
+7. Evaluate the final model on unseen test observations.
+
+This approach demonstrates how a model can identify patterns that differ from the learned normal structure without requiring labeled anomaly samples during model fitting.
+
+---
+
+## 📓 Notebook Structure
+
+The Jupyter Notebook is organized as a sequential experimental workflow.
+
+1. **Environment Setup:** Import dependencies and initialize random seeds.
+2. **Dataset Loading and Exploration:** Load Fashion-MNIST, inspect labels, and visualize representative samples.
+3. **Data Preparation:** Flatten images into 784-dimensional vectors and create fitting, calibration, validation, and test subsets.
+4. **PCA Mathematical Implementation:** Calculate principal directions using covariance eigendecomposition and SVD.
+5. **Numerical Verification:** Compare eigenvalues and principal directions from both implementations.
+6. **Explained Variance Analysis:** Calculate individual and cumulative explained variance.
+7. **Reconstruction and Scoring:** Project and reconstruct observations and calculate per-image reconstruction errors.
+8. **Baseline Implementation:** Calculate distance from the normal-class mean image.
+9. **Model Selection:** Compare candidate component counts using validation ROC-AUC and Average Precision.
+10. **Threshold Calibration:** Estimate the 95th-percentile threshold from normal calibration errors.
+11. **Final Evaluation:** Report ranking metrics, threshold-based metrics, and the confusion matrix.
+12. **Diagnostic Analysis:** Inspect class-wise detection rates and misclassified examples.
+13. **Comparative Analysis:** Compare PCA with the mean-distance baseline and examine precision-recall operating points.
+
+---
+
+## 🛠️ Technologies
 
 | Technology | Role |
 |---|---|
@@ -376,12 +616,99 @@ The Jupyter Notebook is organized as a reproducible sequence of experiments:
 
 ---
 
-## Repository Structure
+## 🧠 Machine Learning and Mathematical Concepts
+
+This project demonstrates practical understanding of:
+
+- Unsupervised Learning
+- One-Class Learning
+- Anomaly Detection
+- Principal Component Analysis
+- Covariance Matrix
+- Eigenvalues and Eigenvectors
+- Singular Value Decomposition
+- Dimensionality Reduction
+- Explained Variance
+- Reconstruction Error
+- Threshold Calibration
+- ROC-AUC
+- Precision-Recall Analysis
+- Confusion Matrix
+- False Positive Rate
+- Model Selection
+- Numerical Stability
+
+---
+
+## 🔬 Engineering Highlights
+
+### 1. No Anomaly Leakage During Training
+
+PCA is fitted exclusively on normal training observations.
+
+Anomaly samples are not used to learn the principal subspace.
+
+### 2. Independent Threshold Calibration
+
+The anomaly threshold is calculated using a separate normal calibration subset rather than the PCA fitting data.
+
+### 3. Validation-Based Model Selection
+
+The number of principal components is selected using validation performance.
+
+The final test set is not used for selecting the model configuration.
+
+### 4. Independent PCA Implementations
+
+Both covariance eigendecomposition and SVD are implemented and numerically compared.
+
+### 5. Reproducibility
+
+The experimental data splitting uses:
+
+```python
+random_state = 42
+```
+
+### 6. Baseline Comparison
+
+The proposed PCA method is compared against a mean-distance baseline to provide a reference for evaluating its effectiveness.
+
+---
+
+## ⚠️ Limitations and Future Work
+
+### Limitations
+
+- **Single Normal Category:** The model is designed around Sneaker images. Its performance may differ significantly when another class is selected as the normal category.
+- **Linear Subspace Assumption:** PCA captures linear relationships in the data and may not represent more complex nonlinear image structures.
+- **Visual Similarity:** Anomalous images that are visually similar to normal images may still have relatively low reconstruction errors and remain undetected.
+- **Threshold Sensitivity:** Changing the calibration percentile affects the balance between false positives and false negatives.
+- **Dataset Scope:** Fashion-MNIST is a relatively simple benchmark. These results do not necessarily generalize to more complex real-world anomaly detection applications.
+- **Evaluation Protocol:** Validation and final testing are derived from the official test split. A stricter benchmark could reserve the complete official test set for one final evaluation and conduct model selection using only training-derived data.
+
+### Potential Extensions
+
+- Compare PCA with Kernel PCA and other nonlinear representations.
+- Implement Autoencoder-based anomaly detection.
+- Evaluate alternative normal categories.
+- Compare additional anomaly scoring functions.
+- Study threshold calibration under different target false-positive rates.
+- Perform sensitivity analysis over component count and calibration percentile.
+- Compare against methods such as One-Class SVM and Isolation Forest.
+- Investigate the relationship between reconstruction error and visual similarity.
+
+These are proposed extensions and are not part of the current implementation.
+
+---
+
+## 📁 Repository Structure
 
 ```text
 fashion-mnist-pca-anomaly-detection/
 │
 ├── FashionMNIST_PCA_Based_Anomaly_Detection.ipynb
+│
 ├── reports/
 │   └── figures/
 │       ├── fashion_mnist_samples.png
@@ -394,6 +721,7 @@ fashion-mnist-pca-anomaly-detection/
 │       ├── classwise_detection_rate.png
 │       ├── baseline_comparison.png
 │       └── precision_recall_tradeoff.png
+│
 ├── requirements.txt
 ├── .gitignore
 ├── LICENSE
@@ -402,52 +730,96 @@ fashion-mnist-pca-anomaly-detection/
 
 ---
 
-## Limitations and Future Work
+## 🚀 Installation and Execution
 
-### Limitations
+### Requirements
 
-- **Single normal category:** the experiment models only the Sneaker category; results may differ for other choices of normal class.
-- **Linear subspace assumption:** PCA captures linear structure and may not represent more complex image manifolds.
-- **Visual similarity:** anomalies that resemble Sneakers can receive relatively low reconstruction errors and remain undetected.
-- **Threshold dependence:** changing the calibration percentile changes the trade-off between false positives and false negatives.
-- **Dataset scope:** Fashion-MNIST is a relatively simple benchmark; these results should not be interpreted as evidence of performance on more complex real-world imagery.
-- **Evaluation protocol:** validation and final testing are derived from the official test split. A stricter benchmark could reserve the complete official test set for one final evaluation and conduct model selection using only training-derived data.
+- Python 3.10 or later
+- pip
+- JupyterLab or Jupyter Notebook
 
-### Potential extensions
+### 1. Clone the Repository
 
-- Compare PCA with Kernel PCA and other nonlinear representations.
-- Implement autoencoder-based anomaly detection.
-- Evaluate alternative normal categories.
-- Compare additional anomaly scoring functions.
-- Study threshold calibration under different target false-positive rates.
-- Perform sensitivity analysis over component count and calibration percentile.
-- Compare against methods such as One-Class SVM and Isolation Forest.
+```bash
+git clone https://github.com/AradCharon/fashion-mnist-pca-anomaly-detection.git
+cd fashion-mnist-pca-anomaly-detection
+```
 
-These are proposed extensions and are not part of the current implementation.
+### 2. Create and Activate a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+On Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+On macOS / Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+For GPU-enabled PyTorch installations, install the build that matches your CUDA environment by following the official [PyTorch installation instructions](https://pytorch.org/get-started/locally/).
+
+### 4. Launch the Notebook
+
+```bash
+jupyter lab
+```
+
+Open `FashionMNIST_PCA_Based_Anomaly_Detection.ipynb` and run the cells in order.
+
+The notebook downloads Fashion-MNIST automatically through `torchvision` and stores the dataset in the local `data/` directory.
+
+The dataset is intentionally excluded from version control, while the generated project figures are included under `reports/figures/`.
 
 ---
 
-## Conclusion
+## 📜 License
 
-This project presents an interpretable one-class anomaly detection pipeline based on PCA reconstruction error. By fitting the principal subspace exclusively on normal Sneaker images, the method identifies observations that are poorly represented by the learned normal structure.
+This project is released under the **MIT License**.
 
-The selected model uses 100 principal components and a threshold calibrated at the 95th percentile of normal reconstruction errors. On the held-out test partition, it achieves a ROC-AUC of 0.9872, Average Precision of 0.9986, and anomaly F1-score of 0.9581. It also outperforms the implemented mean-distance baseline in test ROC-AUC.
-
-The results demonstrate the usefulness of PCA as a mathematically transparent baseline for reconstruction-based anomaly detection, while also showing how visual similarity between normal and anomalous categories can limit threshold-based detection.
-
----
-
-## Author
-
-**Arad Shafiee**  
-B.Sc. Student in Mathematics and Applications | Computer Science
-
-**Academic interests:** Artificial Intelligence, Machine Learning, Data Mining, Algorithms, and Software Engineering.
-
-- GitHub: [@AradCharon](https://github.com/AradCharon)
-
-## License
-
-This project is distributed under the MIT License. See the `LICENSE` file for details.
+See the `LICENSE` file for details.
 
 The Fashion-MNIST dataset is provided separately and remains subject to its own terms of use.
+
+---
+
+## 👨‍💻 Author
+
+**Arad Shafiee**
+
+B.Sc. Student in Mathematics and Applications | Computer Science
+
+**Academic Interests:**
+
+- Artificial Intelligence
+- Machine Learning
+- Data Mining
+- Algorithms
+- Software Engineering
+
+GitHub: [@AradCharon](https://github.com/AradCharon)
+
+---
+
+## ⭐ Repository
+
+[AradCharon/fashion-mnist-pca-anomaly-detection](https://github.com/AradCharon/fashion-mnist-pca-anomaly-detection)
+
+---
+
+> 👟 **Fashion-MNIST PCA-Based Anomaly Detection**
+>
+> Mathematical Foundations • PCA • One-Class Learning • Anomaly Detection • Machine Learning
