@@ -169,11 +169,11 @@ Each image is represented as a grayscale matrix with dimensions of 28 × 28 pixe
 
 Before applying PCA, every image is flattened into a 784-dimensional feature vector:
 
-\[
+$$
 X \in \mathbb{R}^{n \times 784}
-\]
+$$
 
-where \(n\) represents the number of images.
+where $n$ represents the number of images.
 
 ### Data Preparation
 
@@ -224,90 +224,90 @@ Principal Component Analysis is a dimensionality reduction technique that transf
 
 Given a dataset:
 
-\[
+$$
 X \in \mathbb{R}^{n \times d}
-\]
+$$
 
 where:
 
-- \(n\) is the number of observations.
-- \(d\) is the number of features.
+- $n$ is the number of observations.
+- $d$ is the number of features.
 
 The first step is centering the data:
 
-\[
+$$
 X_c = X - \mu
-\]
+$$
 
-where \(\mu\) is the feature-wise mean vector.
+where $\mu$ is the feature-wise mean vector.
 
 The covariance matrix is then calculated:
 
-\[
+$$
 C = \frac{1}{n-1}X_c^T X_c
-\]
+$$
 
 PCA obtains the principal directions by solving the eigenvalue problem:
 
-\[
+$$
 Cv_i = \lambda_i v_i
-\]
+$$
 
 where:
 
-- \(\lambda_i\) represents the eigenvalue.
-- \(v_i\) represents the corresponding eigenvector.
+- $\lambda_i$ represents the eigenvalue.
+- $v_i$ represents the corresponding eigenvector.
 
 The eigenvectors are sorted according to descending eigenvalues. The eigenvectors associated with the largest eigenvalues define the principal subspace.
 
 ### 2. Dimensionality Reduction
 
-For a selected number of components \(k\), the projection matrix is:
+For a selected number of components $k$, the projection matrix is:
 
-\[
+$$
 W_k = [v_1,v_2,\ldots,v_k]
-\]
+$$
 
 The low-dimensional representation is:
 
-\[
+$$
 Z = X_c W_k
-\]
+$$
 
 where:
 
-\[
+$$
 Z \in \mathbb{R}^{n \times k}
-\]
+$$
 
-This transformation reduces the original 784-dimensional representation to \(k\) dimensions.
+This transformation reduces the original 784-dimensional representation to $k$ dimensions.
 
 ### 3. Reconstruction
 
 The original data can be approximately reconstructed from the reduced representation:
 
-\[
+$$
 \hat{X}_c = ZW_k^T
-\]
+$$
 
 The reconstructed observations in the original feature space are:
 
-\[
+$$
 \hat{X} = \hat{X}_c + \mu
-\]
+$$
 
 The reconstruction error measures how well the PCA subspace represents an observation.
 
 ### 4. Reconstruction Error as an Anomaly Score
 
-For an observation \(x_i\), the reconstruction error is calculated as:
+For an observation $x_i$, the reconstruction error is calculated as:
 
-\[
+$$
 E(x_i) =
 \frac{1}{d}
 \sum_{j=1}^{d}
 (x_{ij}-\hat{x}_{ij})^2
-\]
+$$
 
 A smaller reconstruction error indicates that the observation is well represented by the learned normal subspace.
 
@@ -315,21 +315,21 @@ A larger reconstruction error suggests that the observation differs from the lea
 
 Therefore, the anomaly score is defined as:
 
-\[
+$$
 S(x) = E(x)
-\]
+$$
 
 The final decision rule is:
 
-\[
+$$
 \hat{y}(x)=
 \begin{cases}
 0 & E(x)\leq \tau\\
 1 & E(x)>\tau
 \end{cases}
-\]
+$$
 
-where \(\tau\) is the anomaly detection threshold.
+where $\tau$ is the anomaly detection threshold.
 
 ---
 
@@ -341,9 +341,9 @@ Two mathematical approaches are implemented to obtain the principal components.
 
 The covariance matrix is calculated from centered training data:
 
-\[
+$$
 C = \frac{1}{n-1}X_c^T X_c
-\]
+$$
 
 Then, its eigenvalues and eigenvectors are computed.
 
@@ -355,17 +355,17 @@ This implementation demonstrates the direct mathematical definition of PCA.
 
 SVD decomposes the centered data matrix as:
 
-\[
+$$
 X_c = U\Sigma V^T
-\]
+$$
 
-The right singular vectors in \(V\) represent the principal directions.
+The right singular vectors in $V$ represent the principal directions.
 
 The relationship between singular values and covariance eigenvalues is:
 
-\[
+$$
 \lambda_i = \frac{\sigma_i^2}{n-1}
-\]
+$$
 
 SVD provides an alternative computational approach to PCA without explicitly constructing the covariance matrix.
 
@@ -381,7 +381,7 @@ The two implementations are compared through:
 
 | Metric | Result |
 |---|---:|
-| Relative Eigenvalue Error (Top 50) | \(2.771 \times 10^{-15}\) |
+| Relative Eigenvalue Error (Top 50) | $2.771 \times 10^{-15}$ |
 | Mean Absolute Component Alignment | 1.000 |
 | Minimum Component Alignment | 1.000 |
 
@@ -393,19 +393,19 @@ The results demonstrate strong numerical agreement between the covariance eigend
 
 Explained variance measures how much of the total variance in the original dataset is preserved by each principal component.
 
-The explained variance ratio of component \(i\) is:
+The explained variance ratio of component $i$ is:
 
-\[
+$$
 r_i =
 \frac{\lambda_i}
 {\sum_{j=1}^{d}\lambda_j}
-\]
+$$
 
 The cumulative explained variance is:
 
-\[
+$$
 R_k = \sum_{i=1}^{k}r_i
-\]
+$$
 
 ### Explained Variance Results
 
@@ -457,9 +457,9 @@ Instead of selecting an arbitrary threshold, the project uses the reconstruction
 
 The threshold is defined as the 95th percentile of normal calibration reconstruction errors:
 
-\[
+$$
 \tau = Q_{0.95}(E_{\text{normal}})
-\]
+$$
 
 ### Calibration Results
 
@@ -551,9 +551,9 @@ The baseline is based on the root mean squared pixel distance from the normal-cl
 
 The absolute test ROC-AUC improvement is approximately:
 
-\[
+$$
 0.9872 - 0.9833 = 0.0039
-\]
+$$
 
 Although the improvement is relatively small, PCA provides stronger anomaly ranking performance than the mean-distance baseline on this split.
 
