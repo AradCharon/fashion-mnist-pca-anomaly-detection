@@ -1,0 +1,17 @@
+# Core numerical and data-processing libraries
+numpy>=1.24
+pandas>=2.0
+
+# Visualization
+matplotlib>=3.7
+seaborn>=0.12
+
+# Machine learning and Fashion-MNIST data loading
+scikit-learn>=1.3
+torch>=2.1
+torchvision>=0.16
+
+# Notebook utilities
+tqdm>=4.65
+jupyterlab>=4.0
+ipykernel>=6.25
